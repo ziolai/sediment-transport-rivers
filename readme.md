@@ -24,7 +24,7 @@ The <b>use of the Julia programming language</b> is an integral part of the lear
 
 The shallow water equations describe the propagation of water waves in rivers. Both linear and non-linear variants of the model. They are derived from the Navier-Stokes equations by averaging in the depth direction. 
 
-The primary notebook for this level is [notebook on shallow water equations](./notes-shallow-water-equations.ipynb) (requires implementation of linear SWE (operators constant throught time integration) and non-linear SWE (operators updated at each time step)). 
+The primary notebook for this level is [notebook on shallow water equations](./shallow-water-equations.ipynb) (requires implementation of linear SWE (operators constant throught time integration) and non-linear SWE (operators updated at each time step)). 
 
 ### Section 2.2: Implementation in Julia 
 
@@ -44,7 +44,7 @@ Supporting notebooks for this level include
 
 Throughout we project, we make the following four <b>important</b> assumptions: 
 
-1. <b>periodic forcing</b>: the motion of water in the channel is caused by tital currents at the inlet of the channel. This scenario is thus similar to a wavepool. For simplicity, we assume a sinusoidal excitation at single frequency driving frequency $\omega_d$ appears. The single frequency assumption is merely a mild assumption, as more general periodic excitation can be decomposed into set of frequencies by a Fourier decomposition.
+1. <b>periodic forcing</b>: the motion of water in the channel is caused by tital currents at the inlet of the channel. The tidal motion can be enforced by a harmonic-in-time inflow condition. This scenario is thus similar to a wavepool. For simplicity, we assume a sinusoidal excitation at single frequency driving frequency $\omega_d$ appears. The single frequency assumption is merely a mild assumption, as more general periodic excitation can be decomposed into set of frequencies by a Fourier decomposition.
 2. <b>damping</b>: the motion of water is described by a the wave equation that contains damping (typically friction of the water with the river bed). This damping causes initial transient in the solution to disappear in time. A steady-state solution that depends on the driving frequency $\omega_d$ appears; 
 3. <b>non-linearity</b>: the wave equation contains non-linear transport and/or friction terms. This non-linearity causes the frequency of the driving force to be modulated. The solution contains more than one frequency, even if the driving frequency varries at a single frequency. Consider $\sin^3(x)$ as an example. We assume that the non-lineary is polynomial (in position, velocity or both). More general non-linearities can be accomodated via Taylor approximations;   
 4. <b>parametric</b>: the wave equation contains parameters such as the amplitude of the forcing or the amplitude of the polynomial non-linear terms. We are intered in how the solution depends on these parameters.
